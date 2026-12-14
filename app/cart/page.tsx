@@ -11,7 +11,7 @@ export default async function CartPage() {
   return (
     <>
       <Header />
-      <main className="page narrow">
+      <main className="page narrow" data-hide-line="">
         <div className="title-block">
           <span className="eyebrow">購物袋</span>
           <h1>購物袋</h1>

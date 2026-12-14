@@ -8,6 +8,7 @@ import { onPromoChange, readCoupon, readGuestToken, writeCoupon } from "@/lib/pr
 import { variantLabel } from "@/lib/variants";
 import type { Fulfillment } from "@/lib/types";
 import { ProductImage } from "./ProductImage";
+import { CartSkeleton } from "./Skeletons";
 import { useServerNow } from "./useServerNow";
 
 export type CartLineView = {
@@ -239,7 +240,7 @@ export function CartView() {
     );
   }
 
-  if (!data) return <div className="empty">載入中…</div>;
+  if (!data) return <CartSkeleton />;
 
   if (!data.lines.length) {
     return (

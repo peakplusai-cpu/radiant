@@ -13,6 +13,7 @@ import { CVS_MAX_TOTAL, CVS_MIN_TOTAL, onlineEnabled, onlineTitle, type PaymentO
 import type { Fulfillment, PaymentMethod, PickupPoint } from "@/lib/types";
 import { variantLabel } from "@/lib/variants";
 import { ProductImage } from "./ProductImage";
+import { CartSkeleton } from "./Skeletons";
 import { SummaryRows, useCart } from "./CartView";
 
 function idempotencyKey(): string {
@@ -140,7 +141,7 @@ export function CheckoutForm({
     }
   }
 
-  if (!data) return <div className="empty">載入中…</div>;
+  if (!data) return <CartSkeleton />;
   if (!data.lines.length) {
     return (
       <div className="empty">
