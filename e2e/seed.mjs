@@ -24,7 +24,7 @@ const store = {
     paymentNote: "測試付款說明",
     lineOaName: "",
     lineOaBasicId: "",
-    lineOaUrl: "",
+    lineOaUrl: "https://line.me/R/ti/p/@radiant",
     loginChannelId: "123",
     loginChannelSecret: "secret",
     messagingToken: "TOKENPROBE9f3a",

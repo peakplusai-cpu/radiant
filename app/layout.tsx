@@ -1,8 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { getCatalogStore } from "@/lib/store";
-import { publicSiteUrl } from "@/lib/site";
+import { BRAND_THEME_COLOR, publicSiteUrl } from "@/lib/site";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: BRAND_THEME_COLOR,
+};
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -20,6 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: settings.shopName, template: `%s · ${settings.shopName}` },
     description,
     applicationName: settings.shopName,
+    appleWebApp: {
+      capable: true,
+      title: settings.shopName,
+      statusBarStyle: "default",
+    },
     icons: {
       icon: [
         { url: "/favicon.ico", sizes: "any" },

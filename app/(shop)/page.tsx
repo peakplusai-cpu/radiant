@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { PhotoWall } from "@/components/PhotoWall";
 import { Catalog } from "@/components/Catalog";
 import { PromoBanners } from "@/components/PromoBanner";
+import { CatalogSkeleton } from "@/components/Skeletons";
 import { getCatalogStore } from "@/lib/store";
 import { pricingSnapshot, siteBanners } from "@/lib/promos";
 import { dynamicWithoutDatabase } from "@/lib/render";
@@ -28,7 +29,7 @@ export default async function HomePage() {
       <Header />
       <PromoBanners promos={siteBanners(promos, now)} serverNow={now} />
       <PhotoWall photos={wallPhotos} products={products} />
-      <Suspense fallback={<main className="page"><div className="empty">載入商品…</div></main>}>
+      <Suspense fallback={<CatalogSkeleton count={Math.max(listed.length, 1)} flush={wallPhotos.length > 0} />}>
         <Catalog products={listed} flush={wallPhotos.length > 0} promos={promos} serverNow={now} shipping={shipping} />
       </Suspense>
       <Footer />

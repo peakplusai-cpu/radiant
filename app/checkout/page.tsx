@@ -26,7 +26,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   return (
     <>
       <Header />
-      <main className="page narrow">
+      <main className="page narrow" data-hide-line="">
         <div className="title-block">
           <span className="eyebrow">結帳</span>
           <h1>結帳</h1>
